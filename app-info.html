@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پێزانین سەر بەرنامەی - دەمێ وانەیێ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #ffffff 0%, #f3f6fa 58%, #e6ecf5 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* سەرێ شاشەیێ */
+    .top-bar {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding: 6px 0;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: linear-gradient(145deg, #ffffff, #e6ecf4);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow:
+        6px 6px 14px rgba(15, 23, 42, 0.10),
+        -5px -5px 12px rgba(255, 255, 255, 0.95);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .back-btn:active {
+      transform: translateY(2px);
+      box-shadow:
+        inset 3px 3px 7px rgba(15, 23, 42, 0.14),
+        inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .spacer {
+      width: 78px;
+    }
+
+    /* کارتا سەرەکی ب 3D */
+    .card-3d {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(165deg, #ffffff 0%, #f8fafc 55%, #eef3f9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      padding: 28px 22px;
+      box-shadow:
+        18px 18px 36px rgba(15, 23, 42, 0.11),
+        -14px -14px 30px rgba(255, 255, 255, 0.95),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9);
+      text-align: center;
+    }
+
+    .badge-3d {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #34d399, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 8px 0 #047857,
+        0 16px 26px rgba(16, 185, 129, 0.28),
+        inset 0 3px 6px rgba(255, 255, 255, 0.5);
+    }
+
+    .badge-3d svg {
+      width: 40px;
+      height: 40px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .app-tag {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .content-text {
+      text-align: right;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .content-text p + p {
+      margin-top: 12px;
+    }
+
+    .info-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .info-item {
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow:
+        6px 6px 14px rgba(15, 23, 42, 0.06),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    .info-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #047857;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .home-btn {
+      margin-top: 24px;
+      width: 100%;
+      max-width: 420px;
+      text-decoration: none;
+      text-align: center;
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 15px;
+      border-radius: 18px;
+      box-shadow:
+        0 6px 0 #047857,
+        0 14px 24px rgba(16, 185, 129, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .home-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 #047857,
+        0 6px 12px rgba(16, 185, 129, 0.22);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a class="back-btn" href="screen2.html">→ زڤرین</a>
+    <div class="page-title">پێزانین سەر بەرنامەی</div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="card-3d">
+    <div class="badge-3d">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+    </div>
+
+    <h1>پێزانین سەر بەرنامەی</h1>
+    <div class="app-tag">دەمێ وانەیێ</div>
+
+    <div class="content-text">
+      <p>
+        بەرنامەیێ <strong>دەمێ وانەیێ</strong> تایمەرەکێ سادە، خێرا و بێی ریکلامە، هاتیە ئامادەکرن دا هاریکارییا قوتابی و خوێندکاران بکەت د دەمێ خواندن و تەرکیزا رۆژانە دا. ب شاشەیەکا دەستپێکێ یا 3D دەست پێ دکەت و پاشی ب شێوازەکێ پاقژ و 3D یێ سپی دچیتە سەر شاشا سەرەکی یا تایمەری.
+      </p>
+      <p>
+        د ناڤ بەرنامەی دا تو دکاری دەمێ خوێندنێ ب حەزا خۆ دیار بکەی (ژ ١ هەتا ٣٠٠ خولەکان)، بازنەیا کەسک یا 3D چاڤدێریا مانەکا دەمی دکەت، و ب سێ دوگمەیێن سەرەکی (<strong>دەست پێ بکە</strong>، <strong>راوەستینە</strong>، <strong>سفر بکە</strong>) کونترۆلێ ل سەر دکەی. هەروەسا دەنگێ ئاگەهداریێ ل دەمێ ب دوماهی هاتنێ هەیە و د مێنیویا لایێ دا دکاری دەنگی چالاک یان نەچالاک بکەی، دەمێ بگوهۆری، و بچییە سەر بەشێن <strong>دەربارەی مە</strong>، <strong>گەشەپێدەرێ بەرنامەی</strong> و <strong>پێزانین سەر بەرنامەی</strong>.
+      </p>
+      <p>
+        ئەڤ بەرنامە ب تەکنۆلۆژیایێن سەرەکی یێن وێبێ (HTML، CSS و JavaScript) هاتیە چێکرن، بێی پێدڤی ب ئینتەرنێتێ بۆ کارکرنا تایمەری، و ل سەر مۆبایلێ د ناڤ فۆلدەرەکێ دا ب ئاسانی دگەل <code>index.html</code>، <code>screen2.html</code>، <code>about.html</code> و <code>developer.html</code> کار دکەت.
+      </p>
+    </div>
+
+    <div class="info-list">
+      <div class="info-item">
+        <div class="info-label">ناڤێ بەرنامەی</div>
+        <div class="info-value">دەمێ وانەیێ</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">وەشان</div>
+        <div class="info-value">1.0</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">زمان</div>
+        <div class="info-value">کوردی (بادینی)</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">تایبەتمەندیێن سەرەکی</div>
+        <div class="info-value">دیارکرنا دەمی ب حەزا خۆ، بازنەیا 3D، دەنگێ ئاگەهداریێ، مێنیویا لایێ، و کارکرنا بێی ئاڵۆزی</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">فایلێن پێدڤی د هەمان فۆلدەری دا</div>
+        <div class="info-value">index.html، screen2.html، about.html، developer.html، app-info.html</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="home-btn" href="screen2.html">زڤرین بۆ تایمەری</a>
+
+</body>
+</html>
