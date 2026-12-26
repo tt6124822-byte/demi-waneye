@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دەمێ وانەیێ</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#059669" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #ffffff 0%, #f3f6fa 58%, #e6ecf5 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* سەرێ شاشەیێ */
+    .top-bar {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 6px 0;
+    }
+
+    .menu-btn {
+      background: linear-gradient(145deg, #ffffff, #e6ecf4);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow:
+        6px 6px 14px rgba(15, 23, 42, 0.10),
+        -5px -5px 12px rgba(255, 255, 255, 0.95);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .menu-btn:active {
+      transform: translateY(2px);
+      box-shadow:
+        inset 3px 3px 7px rgba(15, 23, 42, 0.14),
+        inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 20px;
+      height: 2.5px;
+      background-color: #1e293b;
+      border-radius: 99px;
+    }
+
+    .app-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .spacer {
+      width: 46px;
+    }
+
+    /* ناڤەڕاستا شاشەیێ */
+    .main-card {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .timer-wrap {
+      position: relative;
+      width: 262px;
+      height: 262px;
+      margin-bottom: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #ffffff 0%, #f1f5f9 68%, #e2e8f0 100%);
+      box-shadow:
+        18px 18px 36px rgba(15, 23, 42, 0.12),
+        -14px -14px 30px rgba(255, 255, 255, 0.95),
+        inset 0 4px 14px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg {
+      transform: rotate(-90deg);
+      width: 250px;
+      height: 250px;
+      filter: drop-shadow(0 6px 12px rgba(16, 185, 129, 0.25));
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 15;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 15;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s linear;
+    }
+
+    .timer-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #time {
+      font-size: 54px;
+      font-weight: 800;
+      color: #0f172a;
+      direction: ltr;
+      letter-spacing: 1px;
+      text-shadow: 0 3px 8px rgba(15, 23, 42, 0.10);
+    }
+
+    #status {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    /* دوگمەیا دیارکرنا دەمی ب 3D */
+    .set-time-btn {
+      background: linear-gradient(145deg, #ffffff, #e8f8f1);
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 11px 24px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 30px;
+      box-shadow:
+        0 8px 18px rgba(16, 185, 129, 0.16),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .set-time-btn:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: inset 0 3px 7px rgba(4, 120, 87, 0.18);
+    }
+
+    /* دوگمەیێن سەرەکی ب 3D */
+    .controls {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .ctrl-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-start {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow:
+        0 6px 0 #047857,
+        0 14px 24px rgba(16, 185, 129, 0.30),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-pause {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow:
+        0 6px 0 #b45309,
+        0 14px 24px rgba(245, 158, 11, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-reset {
+      background: linear-gradient(180deg, #ffffff 0%, #dce4ee 100%);
+      color: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 6px 0 #cbd5e1,
+        0 12px 20px rgba(15, 23, 42, 0.12),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    }
+
+    /* پەنجەرەیێن هەلبژارتن و پێزانینان */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      width: 100%;
+      max-width: 330px;
+      border-radius: 26px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-box h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #334155;
+      margin-bottom: 18px;
+      text-align: right;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 15px;
+      margin-bottom: 18px;
+      outline: none;
+      color: #0f172a;
+      background: #ffffff;
+      box-shadow: inset 0 3px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .modal-input:focus {
+      border-color: #10b981;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* مێنیویا لایێ */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.28);
+      display: none;
+      z-index: 90;
+    }
+
+    .drawer-overlay.show {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -270px;
+      width: 260px;
+      height: 100vh;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: -10px 0 32px rgba(15, 23, 42, 0.16);
+      padding: 24px 18px;
+      transition: right 0.3s ease;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer h2 {
+      font-size: 18px;
+      color: #0f172a;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .drawer-item {
+      display: block;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #1e293b;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .drawer-item:hover {
+      background: #ecfdf5;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="مێنیو">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="app-title">دەمێ وانەیێ</div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="main-card">
+    <div class="timer-wrap">
+      <svg viewBox="0 0 250 250">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6ee7b7" />
+            <stop offset="55%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#047857" />
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="125" cy="125" r="108"></circle>
+        <circle class="ring-progress" id="ring" cx="125" cy="125" r="108"></circle>
+      </svg>
+      <div class="timer-text">
+        <div id="time">25:00</div>
+        <div id="status">ئامادەیە بۆ دەستپێکرنێ</div>
+      </div>
+    </div>
+
+    <button class="set-time-btn" onclick="openModal()">
+      دەمی هەلبژێرە (ب حەزا خۆ)
+    </button>
+
+    <div class="controls">
+      <button class="ctrl-btn btn-start" onclick="startTimer()">دەست پێ بکە</button>
+      <button class="ctrl-btn btn-pause" onclick="pauseTimer()">راوەستینە</button>
+      <button class="ctrl-btn btn-reset" onclick="resetTimer()">سفر بکە</button>
+    </div>
+  </div>
+
+  <!-- پەنجەرا هەلبژارتنا دەمی -->
+  <div class="modal-overlay" id="timeModal">
+    <div class="modal-box">
+      <h3>چەند خولەک تە دڤێت؟</h3>
+      <input type="number" id="customMinutes" class="modal-input" min="1" max="300" placeholder="بۆ نموونە: 26" />
+      <div class="modal-actions">
+        <button class="ctrl-btn btn-start" onclick="saveCustomTime()">باشە</button>
+        <button class="ctrl-btn btn-reset" onclick="closeModal()">گرتن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- پەنجەرا پێزانینان -->
+  <div class="modal-overlay" id="infoModal">
+    <div class="modal-box">
+      <h3 id="infoTitle">ناڤێ بەشی</h3>
+      <div class="modal-desc" id="infoText"></div>
+      <button class="ctrl-btn btn-reset" style="width:100%;" onclick="closeInfoModal()">گرتن</button>
+    </div>
+  </div>
+
+  <!-- مێنیویا لایێ -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu()"></div>
+  <div class="drawer" id="drawer">
+    <h2>مێنیو</h2>
+    <div class="drawer-item" onclick="toggleMenu(); openModal();">گوهۆرینا دەمی</div>
+    <div class="drawer-item" onclick="toggleSound(this)">دەنگ: چالاکە</div>
+    <div class="drawer-item" onclick="testSound()">تاقیکرنا دەنگی</div>
+    <div class="drawer-divider"></div>
+    <a class="drawer-item" href="about.html" onclick="toggleMenu()">دەربارەی مە</a>
+    <a class="drawer-item" href="developer.html" onclick="toggleMenu()">گەشەپێدەرێ بەرنامەی</a>
+    <a class="drawer-item" href="app-info.html" onclick="toggleMenu()">پێزانین سەر بەرنامەی</a>
+  </div>
+
+  <script>
+    const circumference = 2 * Math.PI * 108;
+    const ring = document.getElementById("ring");
+    const timeEl = document.getElementById("time");
+    const statusEl = document.getElementById("status");
+    const modal = document.getElementById("timeModal");
+    const infoModal = document.getElementById("infoModal");
+    const infoTitle = document.getElementById("infoTitle");
+    const infoText = document.getElementById("infoText");
+    const inputEl = document.getElementById("customMinutes");
+
+    let totalSeconds = 25 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerId = null;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    ring.style.strokeDasharray = circumference;
+
+    function updateDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      timeEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const progress = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
+      ring.style.strokeDashoffset = circumference * (1 - progress);
+    }
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const notes = [
+          { freq: 523.25, delay: 0.0, duration: 0.45 },
+          { freq: 659.25, delay: 0.22, duration: 0.45 },
+          { freq: 783.99, delay: 0.44, duration: 0.85 },
+          { freq: 1046.5, delay: 0.95, duration: 0.95 }
+        ];
+
+        notes.forEach(({ freq, delay, duration }) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + delay);
+
+          gain.gain.setValueAtTime(0.0001, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.35, now + delay + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + delay);
+          osc.stop(now + delay + duration + 0.05);
+        });
+      } catch (e) {}
+    }
+
+    function testSound() {
+      const prev = soundEnabled;
+      soundEnabled = true;
+      playChime();
+      soundEnabled = prev;
+    }
+
+    function startTimer() {
+      initAudio();
+      if (timerId !== null || remainingSeconds <= 0) return;
+      statusEl.textContent = "دەم یێ دهێتە خوارێ...";
+      timerId = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateDisplay();
+        } else {
+          pauseTimer();
+          playChime();
+          statusEl.textContent = "دەم ب دوماهی هات!";
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerId);
+      timerId = null;
+      if (remainingSeconds > 0 && remainingSeconds < totalSeconds) {
+        statusEl.textContent = "راوەستیایە";
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = totalSeconds;
+      statusEl.textContent = "ئامادەیە بۆ دەستپێکرنێ";
+      updateDisplay();
+    }
+
+    function openModal() {
+      inputEl.value = Math.round(totalSeconds / 60);
+      modal.classList.add("show");
+      setTimeout(() => inputEl.focus(), 100);
+    }
+
+    function closeModal() {
+      modal.classList.remove("show");
+    }
+
+    function saveCustomTime() {
+      const val = parseInt(inputEl.value, 10);
+      if (val && val > 0 && val <= 300) {
+        pauseTimer();
+        totalSeconds = val * 60;
+        remainingSeconds = totalSeconds;
+        statusEl.textContent = `${val} خولەک هاتە هەلبژارتن`;
+        updateDisplay();
+        closeModal();
+      }
+    }
+
+    function toggleMenu() {
+      document.getElementById("drawer").classList.toggle("open");
+      document.getElementById("drawerOverlay").classList.toggle("show");
+    }
+
+    function toggleSound(el) {
+      soundEnabled = !soundEnabled;
+      el.textContent = soundEnabled ? "دەنگ: چالاکە" : "دەنگ: نەچالاکە";
+    }
+
+    function closeInfoModal() {
+      infoModal.classList.remove("show");
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
